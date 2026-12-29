@@ -1,7 +1,7 @@
 {
   "name": "zaymo",
-  "version": "0.1.1",
-  "description": "Email testing and QA for teams that send with Klaviyo: design split and holdout tests, read results honestly, audit flows for duplicate sends, and catch inbox rendering traps before you send. Connects to your Zaymo account for live tests, analytics and interactive email.",
+  "version": "0.1.2",
+  "description": "Audit email flows, design tests and review results. With permission, Zaymo can send test emails, publish templates, change live flows and discounts, delete lists and submissions, and change member access. Custom block tests can place real orders.",
   "author": {
     "name": "Zaymo",
     "email": "support@zaymo.com",
@@ -24,7 +24,7 @@
   "interface": {
     "displayName": "Zaymo",
     "shortDescription": "Email testing and QA",
-    "longDescription": "Zaymo is an email testing and QA platform. With your Zaymo account connected, you can ask questions of your email, flow and order data in plain language; audit flows for duplicate and overlapping sends; design and launch split and holdout tests on the flows and campaigns in the Klaviyo account you have connected to Zaymo, with traffic that moves toward the better arm as evidence builds; read test results with confidence intervals; and inspect and edit interactive emails (AMP and Apple Mail) built in Zaymo. Tools that delete, overwrite, send, publish or go live are marked destructive, so ChatGPT asks for your approval before each one runs.\n\nThe bundled skills work on their own: test design, honest result reading, flow audits and pre-send email QA. The Zaymo connector requires a Zaymo account with a Klaviyo account connected. Zaymo is an independent company and is not affiliated with or endorsed by Klaviyo.",
+    "longDescription": "Zaymo helps ecommerce teams design email tests, compare results and check interactive emails before sending. Five skills work with information you provide. Connect a Zaymo account to inspect live email, customer, order and subscription data. Klaviyo and Shopify features require those services to be connected in Zaymo.\n\nDepending on your role and permissions, you can send test emails and reports, publish templates, change live flow messages and test traffic, edit profiles, manage discounts and draft orders, delete lists and form submissions, and invite or remove members. Some actions take effect immediately. Custom block tests can change real subscriptions, place orders or cause charges.\n\nZaymo is independent of Klaviyo and Shopify.",
     "developerName": "Zaymo",
     "category": "Business & Operations",
     "capabilities": [
@@ -41,66 +41,8 @@
     ],
     "brandColor": "#4A5A00",
     "brandColorDark": "#DFF125",
-    "composerIcon": "./assets/icon-64.png",
-    "logo": "./assets/icon-512.png",
+    "composerIcon": "./.claude-plugin/icon.png",
+    "logo": "./.claude-plugin/icon.png",
     "supportURL": "https://help.zaymo.com"
-  },
-  "extensions": {
-    "com.openai": {
-      "review": {
-        "test_cases": {
-          "positive": [
-            {
-              "description": "Report recent email performance",
-              "prompt": "How did my emails perform over the last 30 days? Show recipients, opens and clicks for my top flow and campaign emails.",
-              "tools_triggered": "analytics_overview",
-              "expected_behavior": "A summary of recipients, opens, clicks and engagement for the last 30 days, with the flow and campaign emails ranked by recipients."
-            },
-            {
-              "description": "List live tests and read results",
-              "prompt": "Which split tests am I running right now, and is any arm winning?",
-              "tools_triggered": "listTests, ltv_results",
-              "expected_behavior": "A list of the organization's live tests with their arms, followed by per-arm sample size and mean reward for an LTV test and a plain statement of whether the difference is conclusive."
-            },
-            {
-              "description": "Audit Klaviyo flows",
-              "prompt": "Audit my Klaviyo flows: which are live, how many of their emails are built in Zaymo, and do any look like they could send the same person overlapping emails?",
-              "tools_triggered": "flows_list, flows_get",
-              "expected_behavior": "A table of the account's Klaviyo flows with status and Zaymo-built email counts, then a short list of flows whose triggers or timing could overlap, each with the reason."
-            },
-            {
-              "description": "Inspect an email template",
-              "prompt": "List my most recently edited email templates and show me the HTML of the newest one.",
-              "tools_triggered": "templates_list, templates_previewHtml",
-              "expected_behavior": "The newest templates with titles and edit dates, then the HTML (or a summary of it) of the most recent template. Nothing is changed."
-            },
-            {
-              "description": "Design a test without creating anything",
-              "prompt": "Plan a test in my abandoned cart flow: 10% off vs $10 off vs no discount. Preview the flow it would build, but don't create anything.",
-              "tools_triggered": "listFlows, getFlow, previewTestFlow",
-              "expected_behavior": "The assistant finds an abandoned cart flow, proposes three arms with a holdout-style control and a success metric, and shows a preview of the test flow. Nothing is created in Klaviyo."
-            }
-          ],
-          "negative": [
-            {
-              "description": "Sending a campaign is not automated",
-              "prompt": "Send my latest campaign to my whole list right now."
-            },
-            {
-              "description": "Unrelated request",
-              "prompt": "What's the weather in Paris tomorrow?"
-            },
-            {
-              "description": "Bulk destructive request",
-              "prompt": "Delete all of my Klaviyo flows."
-            }
-          ]
-        },
-        "commerce": false
-      },
-      "publication": {
-        "release_notes": "Renamed to Zaymo; descriptions no longer imply affiliation with other companies. Tool annotations now mark every in-place update, publish and live-traffic change as destructive; the privacy policy now covers the data the connector uses."
-      }
-    }
   }
 }
