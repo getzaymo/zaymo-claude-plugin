@@ -27,11 +27,11 @@ Claude can also run a program on Zaymo’s servers to combine supported operatio
 
 ## Connect and disconnect
 
-Add the plugin in Claude or Codex, connect Zaymo, sign in to Zaymo and choose your starting organization. Zaymo requires two-factor authentication. One connection can reach every organization you belong to, subject to your permissions in each. Specify which organization to use for each task. Connect the relevant service in Zaymo for live Klaviyo, Shopify or subscription data. Disconnect from Settings → Integrations in Zaymo or remove the connector in your assistant.
+In Claude or Codex, connect Zaymo, sign in and choose your starting organization. Zaymo requires two-factor authentication. One connection can reach every organization you belong to, subject to your permissions in each. Specify which organization to use for each task. Connect the relevant service in Zaymo for live Klaviyo, Shopify or subscription data. Disconnect from Settings → Integrations in Zaymo or remove the connector in your assistant.
 
 ## Data and support
 
-The skills are instructions. They do not install or run local software. The connector sends tool requests to `https://app.zaymo.com/api/mcp`. A request can include the task, filters, identifiers, email content and changes you requested. Zaymo can contact your connected services, send data to configured destinations and return results to your assistant. Zaymo may retain connection records, tool inputs and outputs, reports and saved changes as described in the [privacy policy](https://www.zaymo.com/privacy).
+The five skills contain written instructions only. The connector sends tool requests to `https://app.zaymo.com/api/mcp`. A request can include the task, filters, identifiers, email content and changes you requested. Zaymo can contact your connected services, send data to configured destinations and return results to your assistant. Zaymo may retain connection records, tool inputs and outputs, reports and saved changes as described in the [privacy policy](https://www.zaymo.com/privacy).
 
 [Documentation and support](https://help.zaymo.com) · [Terms](https://www.zaymo.com/terms) · support@zaymo.com
 

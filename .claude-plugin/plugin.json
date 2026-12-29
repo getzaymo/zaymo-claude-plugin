@@ -1,7 +1,7 @@
 {
   "name": "zaymo",
   "displayName": "Zaymo",
-  "version": "0.1.3",
+  "version": "0.1.4",
   "description": "Audit email flows, design tests and review results. With permission, Zaymo can send test emails, publish templates, change live flows and discounts, delete lists and submissions, and change member access. Custom block tests can place real orders.",
   "author": {
     "name": "Zaymo",
