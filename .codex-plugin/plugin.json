@@ -1,6 +1,6 @@
 {
   "name": "zaymo",
-  "version": "0.1.2",
+  "version": "0.1.3",
   "description": "Audit email flows, design tests and review results. With permission, Zaymo can send test emails, publish templates, change live flows and discounts, delete lists and submissions, and change member access. Custom block tests can place real orders.",
   "author": {
     "name": "Zaymo",
@@ -41,8 +41,6 @@
     ],
     "brandColor": "#4A5A00",
     "brandColorDark": "#DFF125",
-    "composerIcon": "./.claude-plugin/icon.png",
-    "logo": "./.claude-plugin/icon.png",
     "supportURL": "https://help.zaymo.com"
   }
 }
