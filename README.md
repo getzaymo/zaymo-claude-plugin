@@ -27,7 +27,7 @@ Claude can also run a program on Zaymo’s servers to combine supported operatio
 
 ## Connect and disconnect
 
-Add the plugin in Claude or Codex, connect Zaymo, sign in to Zaymo and choose your starting organization. Connect the relevant service in Zaymo for live Klaviyo, Shopify or subscription data. Disconnect from Integrations in Zaymo or remove the connector in your assistant.
+Add the plugin in Claude or Codex, connect Zaymo, sign in to Zaymo and choose your starting organization. Zaymo requires two-factor authentication. One connection can reach every organization you belong to, subject to your permissions in each. Specify which organization to use for each task. Connect the relevant service in Zaymo for live Klaviyo, Shopify or subscription data. Disconnect from Settings → Integrations in Zaymo or remove the connector in your assistant.
 
 ## Data and support
 
