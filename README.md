@@ -1,44 +1,38 @@
 # Zaymo
 
-![Zaymo](assets/icon-64.png)
+Plan email tests, check interactive emails before sending, and investigate why two flows reach the same shopper. The five skills work in Claude and Codex with information you provide. Connect Zaymo to look up your own data and make changes.
 
-Skills and a connector for email testing and QA, for teams that send with Klaviyo: design split and holdout tests that give a real answer, read test results without fooling yourself, audit flows for duplicate and overlapping sends, and catch the inbox rendering traps that only show up after you hit send.
+## What the connector can do
 
-The skills work on their own, with any Klaviyo data you paste in or reach through another connector. With the Zaymo connector set up, Claude can also read your Zaymo organization's live data and act in it: build and launch tests on your Klaviyo flows, report on results, and edit interactive emails.
+Available actions depend on your role, the permissions you grant, your plan and the services connected to your Zaymo organization.
+
+- **Read and analyze.** Query email performance, flows, experiments, orders, customer profiles, subscriptions and form responses. Inspect templates and preview emails.
+- **Send and publish.** Send test emails, reports and webhook tests. Schedule reports, publish templates, forms and custom blocks, and change which flow messages are live. Editing a shared block can update every email that uses it. A live change can affect what customers receive.
+- **Run experiments.** Build tests, adjust traffic and end tests. Changing a live test can affect which offers shoppers see.
+- **Edit and delete.** Edit Klaviyo profiles, audiences and campaign drafts. Delete lists, forms, individual submissions, saved blocks or dashboards. Manage Shopify discounts, order details and draft orders.
+- **Change access.** Invite or remove members, change their roles, configure integrations and set webhook destinations.
+- **Test custom blocks.** Building or testing a block can act on the test profile’s real subscription. A test can place an order or cause a charge that persists after the test. Use an authorized test profile.
+
+Claude can also run a program on Zaymo’s servers to combine supported operations. A single program can make multiple changes. Some changes take effect immediately, without a separate preview or confirmation. For inspection only, specify the organization and ask your assistant to report findings without making changes.
 
 ## Skills
 
-| Skill | Use it when |
+| Skill | Example request |
 |---|---|
-| `klaviyo-flow-audit` | A flow underperforms, people get the same email twice, or you are cleaning up an account |
-| `email-split-test-design` | You want to test a discount, a subject line, timing, or whether an email earns its keep at all |
-| `read-test-results` | A test has data and you need to know whether a difference is real |
-| `email-qa-preflight` | An email or flow is about to go out and you want it checked against real client behaviour |
-| `interactive-email` | You are planning or debugging AMP or Apple Mail interactive email |
+| `klaviyo-flow-audit` | Which live flows could send the same shopper two emails in an hour? |
+| `email-split-test-design` | How should we compare 10% off, $10 off and no discount? |
+| `read-test-results` | Variant B is up 12% after a week. How much uncertainty remains? |
+| `email-qa-preflight` | Check this email for rendering issues before Thursday’s send. |
+| `interactive-email` | What should shoppers see if their inbox cannot render a product picker? |
 
-## Use it
+## Connect and disconnect
 
-Ask in plain words, for example:
+Add the plugin in Claude or Codex, connect Zaymo, sign in to Zaymo and choose your starting organization. Zaymo requires two-factor authentication. One connection can reach every organization you belong to, subject to your permissions in each. Specify which organization to use for each task. Connect the relevant service in Zaymo for live Klaviyo, Shopify or subscription data. Disconnect from Settings → Integrations in Zaymo or remove the connector in your assistant.
 
-- "Why is my abandoned cart flow making less than last quarter?"
-- "Design a test of 10% vs $10 off in my browse abandonment flow."
-- "Variant B is up 12% after a week. Is that real?"
-- "QA this email before Thursday's send." (attach the HTML or a screenshot)
+## Data and support
 
-## Connect Zaymo
+The skills are instructions. They do not install or run local software. The connector sends tool requests to `https://app.zaymo.com/api/mcp`. A request can include the task, filters, identifiers, email content and changes you requested. Zaymo can contact your connected services, send data to configured destinations and return results to your assistant. Zaymo may retain connection records, tool inputs and outputs, reports and saved changes as described in the [privacy policy](https://www.zaymo.com/privacy).
 
-Add the plugin, then connect **Zaymo** from the plugin's Connectors tab and sign in with your Zaymo account. You choose which Zaymo organization the connection starts in. Disconnect any time from Integrations in Zaymo, or remove the connector in Claude.
+[Documentation and support](https://help.zaymo.com) · [Terms](https://www.zaymo.com/terms) · support@zaymo.com
 
-A Zaymo account is required for the connector; the skills need nothing. Get started at [zaymo.com](https://www.zaymo.com).
-
-## Data
-
-The skills are instructions only: they run nothing on your computer and send nothing anywhere.
-
-The Zaymo connector sends the requests Claude makes in your conversation, and the data those requests need, to `https://app.zaymo.com/api/mcp`, which acts on your Zaymo organization and the Klaviyo and Shopify accounts you have connected to Zaymo. Zaymo stores an audit record of each tool call. Zaymo applies a change when Claude calls the tool, without a preview step of its own. Every tool is labelled read-only or destructive, and tools that delete, overwrite, send, publish or go live are marked destructive so Claude asks for your approval before calling them. See the [Zaymo privacy policy](https://www.zaymo.com/privacy).
-
-## Support
-
-support@zaymo.com
-
-Zaymo is an independent company and is not affiliated with or endorsed by Klaviyo, Anthropic or OpenAI. Klaviyo is a trademark of its owner.
+Zaymo is independent of Klaviyo, Shopify, Anthropic and OpenAI.

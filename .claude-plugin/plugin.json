@@ -1,8 +1,8 @@
 {
   "name": "zaymo",
   "displayName": "Zaymo",
-  "version": "0.1.1",
-  "description": "Email testing and QA for teams that send with Klaviyo: design split and holdout tests, read results honestly, audit flows for duplicate sends, and catch inbox rendering traps before you send. Connects to your Zaymo account for live tests, analytics and interactive email.",
+  "version": "0.1.2",
+  "description": "Audit email flows, design tests and review results. With permission, Zaymo can send test emails, publish templates, change live flows and discounts, delete lists and submissions, and change member access. Custom block tests can place real orders.",
   "author": {
     "name": "Zaymo",
     "url": "https://www.zaymo.com"
@@ -19,7 +19,7 @@
     "amp",
     "ecommerce"
   ],
-  "icon": "./assets/icon-512.png",
+  "icon": "./.claude-plugin/icon.png",
   "privacyPolicyUrl": "https://www.zaymo.com/privacy",
   "repository": "https://github.com/getzaymo/zaymo-claude-plugin",
   "supportUrl": "https://help.zaymo.com",
