@@ -5,7 +5,7 @@ description: Pre-send QA for a marketing email, campaign or flow message. Use wh
 
 # Email QA before sending
 
-Identify the version supplied and what you can inspect. Report each problem with its location and a suggested fix, most damaging first.
+Identify the version supplied. For a full review, check every section of each supplied version. Label the review partial if any section is missing or inaccessible and name each unchecked section. For a targeted request, state the scope. Report each problem with its location and a suggested fix, most damaging first.
 
 ## 1. Rendering traps by client
 
@@ -36,7 +36,7 @@ Identify the version supplied and what you can inspect. Report each problem with
 
 ## 5. Testing images honestly
 
-For an authorized inbox test, use a fresh, safe image URL when possible. Avoid changing signed URLs or editing the original template for a QA request.
+For an authorized inbox test, use a safe, uncached image URL when available. If you cannot rule out a cached copy, label loading from the original source unverified. Preserve signed URLs and leave the original template unchanged during review.
 
 ## With the Zaymo connector
 
