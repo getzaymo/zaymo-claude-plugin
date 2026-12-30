@@ -8,7 +8,7 @@ Available actions depend on your role, the permissions you grant, your plan and 
 
 - **Read and analyze.** Query email performance, flows, experiments, orders, customer profiles, subscriptions and form responses. Inspect templates and preview emails.
 - **Send and publish.** Send test emails, reports and webhook tests. Schedule reports, publish templates, forms and custom blocks, and change which flow messages are live. Editing a shared block can update every email that uses it. A live change can affect what customers receive.
-- **Run experiments.** Build tests, adjust traffic and end tests. Changing a live test can affect which offers shoppers see.
+- **Run experiments.** Build tests, adjust traffic and end tests. Creating a coupon for an experiment can make it redeemable before the test launches. Changing a live test can affect which offers shoppers see.
 - **Edit and delete.** Edit Klaviyo profiles, audiences and campaign drafts. Delete lists, forms, individual submissions, saved blocks or dashboards. Manage Shopify discounts, order details and draft orders.
 - **Change access.** Invite or remove members, change their roles, configure integrations and set webhook destinations.
 - **Test custom blocks.** Building or testing a block can act on the test profile’s real subscription. A test can place an order or cause a charge that persists after the test. Use an authorized test profile.

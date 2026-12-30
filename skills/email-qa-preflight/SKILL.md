@@ -5,7 +5,7 @@ description: Pre-send QA for a marketing email, campaign or flow message. Use wh
 
 # Email QA before sending
 
-Check what recipients will actually see, not what the editor preview shows. Go through every section; report each problem with where it is and how to fix it, most damaging first.
+Identify the version supplied and what you can inspect. Report each problem with its location and a suggested fix, most damaging first.
 
 ## 1. Rendering traps by client
 
@@ -23,7 +23,7 @@ Check what recipients will actually see, not what the editor preview shows. Go t
 
 ## 3. Links and offers
 
-- Every link resolves, and goes where its text says. Product links point at live products.
+- Check destinations against their labels. Do not follow personalized action links or trigger subscriptions, orders, tracking or unsubscribes. Mark unverified links clearly.
 - Tracking parameters are present and consistent.
 - **Coupon codes:** the code applies at checkout, works for this audience (some discounts reject subscription carts), and outlasts what the copy promises. If the email says "valid for 7 days", the code must be valid for at least 7 days after the last email in the flow that mentions it.
 - The unsubscribe link and physical address are present (legal requirement).
@@ -36,8 +36,10 @@ Check what recipients will actually see, not what the editor preview shows. Go t
 
 ## 5. Testing images honestly
 
-When checking whether images load in a client, add a unique query string to each image URL (`?v=check42`) for every test. Otherwise the client's cache answers and a broken image looks fine.
+For an authorized inbox test, use a fresh, safe image URL when possible. Avoid changing signed URLs or editing the original template for a QA request.
 
 ## With the Zaymo connector
 
-`templates_previewHtml` returns a template's final HTML for these checks, and `templates_sendTest` sends a test copy to an inbox. Zaymo's interactive emails also have their own checks; see the `interactive-email` skill.
+If available, start with `reviewEmail` on the requested version and part. Check any flagged issues against the source. Use `templates_previewHtml` for the requested source. Distinguish the builder, a specific export and the live Klaviyo copy. Identify the template, revision or export, selected part (HTML or AMP), and whether tags were resolved for a demo recipient. A search snippet or a truncated body supports only a partial review. Separate markup findings from actual inbox and checkout results.
+
+`templates_sendTest` sends a real email. Use it only when asked and only with an authorized destination. A request to check an email never authorizes sending it. For interactive behavior, see the `interactive-email` skill.

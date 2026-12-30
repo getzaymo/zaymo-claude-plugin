@@ -17,10 +17,10 @@ Look at the audience's client mix before promising results. The interactive shar
 
 ## 2. Design rules
 
-- Make the fallback a complete email with a clear call to action, not a "view in browser" stub.
+- Make the fallback a complete email with a clear call to action.
 - One interaction per email. A picker plus a quiz plus a carousel overwhelms people and multiplies failure points.
 - Gmail treats AMP content as dynamic for a limited period after sending, then shows the HTML version. Do not rely on AMP for evergreen flow messages without checking this.
-- AMP strips some CSS, including `!important`, and Gmail drops `pointer-events`. Decorative overlays such as a dropdown arrow on top of a control can become dead tap areas; give the control the top layer.
+- AMP strips some CSS, including `!important`, and Gmail drops `pointer-events`. Decorative overlays such as a dropdown arrow on top of a control can become dead tap areas. Give the control the top layer.
 - In Apple Mail, deliver important images as `<img>` elements. CSS background images may not load (see `email-qa-preflight`).
 
 ## 3. Measure it properly
@@ -35,8 +35,12 @@ Work down this list:
 2. AMP: is the sender registered, does the message pass the validator, do SPF, DKIM and DMARC pass, and is the email inside Gmail's dynamic window?
 3. Did the sending platform rewrite the HTML? Some editors strip unknown attributes or reformat code.
 4. Are you looking at a forwarded copy? Forwarding drops AMP.
-5. Test with fresh, cache-busted image URLs and a fresh send, not a resend of an old message.
+5. When asked to send a test, use a fresh message and a safe test address. Preserve signed image URLs.
 
 ## With the Zaymo connector
 
-Zaymo builds interactive emails as Klaviyo templates with AMP, Apple Mail and static versions generated together. Read `zaymo://guides/builder-vocabulary` first, call `builder_inspect` to see a template's structure, and edit with `builder_mutate`, which previews every change before saving. `templates_sendTest` sends a test copy.
+Select the store and identify the exact template and revision. For a saved design, check `templates_versionHistory` when available. Confirm edits against the latest version. Use `email_read` for editable copy or `builder_inspect` for layout and bindings. Read the builder vocabulary for complex edits. `email_preview` shows the current builder version. For a proposed change without saving, describe the edits or use a read-only preview if available.
+
+`email_edit` and `builder_mutate` can save immediately. Use them only for requested edits, with the latest content stamp. A preview after a save shows the saved version. Check for shared or live effects before changing it. Sending a test and publishing each require their own explicit request.
+
+For copies between organizations use **Clone to organization** on the Templates page. Recheck links, integrations and offers in the destination store.

@@ -9,7 +9,7 @@ A test is worth running only if it can change a decision. Most email tests fail 
 
 ## 1. Pin down the decision
 
-Ask what the person will do differently depending on the result. "See which subject line wins" is not a decision; "decide whether abandoned cart needs a discount at all" is. The decision picks the metric and the arms.
+Use the decision in the request. Ask what would change only when the answer would alter the design. For example, deciding whether to offer a cart discount calls for a no-discount control and a profit or revenue metric.
 
 ## 2. Pick the shape
 
@@ -19,15 +19,15 @@ Ask what the person will do differently depending on the result. "See which subj
 
 ## 3. Choose the metric
 
-Use money per person who entered the test, measured over a fixed window (7 days is a good default for flows, longer for replenishment products):
+Use one fixed window per assigned shopper. Preserve the requested window, metric and allocation. If a choice is missing, propose a window that covers the typical purchase delay and state the assumption.
 
-- **Profit per recipient** when product costs are known, because a bigger discount can win revenue and lose margin.
-- **Revenue per recipient** otherwise.
+- **Profit per assigned shopper** when product costs are known, because a bigger discount can win revenue and lose margin.
+- **Revenue per assigned shopper** otherwise.
 - **Conversion rate** when order values are similar across arms.
 
-Avoid open rate. Apple Mail Privacy Protection marks most Apple Mail messages as opened, so open rate measures audience mix more than the email. Click rate is acceptable for a pure subject-line or layout question, but say that it does not show money.
+Avoid open rate as the primary metric. Apple Mail Privacy Protection can register an open even when the shopper never reads the email. Click rate is acceptable for a pure subject-line or layout question, but say that it does not show money.
 
-Measure everyone assigned to an arm, not only people who clicked. A holdout sends nothing, so an attribution model that needs a click or open credits it $0 by construction. Compare holdout and treatment on all orders by assigned people in the window.
+Include everyone assigned to each arm, even people who never clicked. A holdout sends nothing, so an attribution model that needs a click or open credits it $0 by construction. Compare holdout and treatment on all orders by assigned people in the window.
 
 ## 4. Size it
 
@@ -48,8 +48,14 @@ State how long the test must run before anyone reads a result, and agree on that
 
 ## 6. Write it down
 
-Before launch, record: the decision, arms and weights, the metric and window, the minimum run time, and what result would change the decision. Then hand off to `read-test-results` when data arrives.
+Before launch, record the decision, arms and weights, allocation mode, metric and window, minimum run time, and what result would change the decision. Then hand off to `read-test-results` when data arrives.
 
 ## With the Zaymo connector
 
-Zaymo builds and runs these tests on Klaviyo for organizations with testing enabled; if `proposeTestSetup` is not among the tools, testing is not enabled for this organization, so design the test here and build it by hand. Read the `zaymo://guides/ltv-test-design` and `zaymo://guides/ltv-test-creation` resources, call `listLtvTests` to see what already runs, `listFlows` and `listSegments` to ground the ids, then `proposeTestSetup`. Show the person the preview and build only after they confirm. Zaymo can also move traffic toward the better arm as evidence builds (adaptive allocation, never below a 5% floor per arm).
+Resolve the requested organization and use its ID for the whole task. Check testing access there. A tool may be deferred, restricted by the connection or unavailable for this store. Do not infer eligibility from the names visible at startup. Use `listLtvTests` for existing tests and `getKlaviyoIntegrationStatus` before a build. Explain the specific limitation if a check fails.
+
+If available, start a discount design with `planExperiment`. Inspect prior results, coverage, messages and offer eligibility. A request for a recommendation needs no save. Only save a proposal when asked. To change a saved design, look it up in the same store with `getExperimentPlans` and recheck the proposed change. Never reuse another store’s reference.
+
+For advanced designs or when the planner is unavailable, use the design and creation guides via `readGuide`. Find the flows with `ltv_findAbandonmentFlows`, inspect the selected messages with `ltv_surveyFlows`, and check the proposed plan with `ltv_compileTestSpec`. For a design or preview, stop there. Report assumptions, missing evidence, manual steps and any effect on later emails. Preserve a fixed split when requested. An adaptive split changes over time.
+
+Build only when asked. Creating a new coupon for a draft can make it redeemable before launch. Verify any existing offer before reusing it and obtain explicit approval for new live effects. After `ltv_applyTestSpec`, check `ltv_getBuildStatus` and report the draft links and outstanding checks. If the reply is lost, verify the saved state before retrying. Launch only on an explicit request after checking the exact store, draft version, audience, allocation and which original flows change. Give any Zaymo review link to the person for approval. Never approve for them. A review request is still pending. Where available, check `ltv_getLaunchStatus` for the outcome and stop if it is uncertain.
